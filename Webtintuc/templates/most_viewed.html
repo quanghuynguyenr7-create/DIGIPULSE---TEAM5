@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+{% block title %}👁 Xem Nhiều – DIGIPULSE{% endblock %}
+
+{% block content %}
+<div class="mv-page">
+
+  <!-- Hero -->
+  <div class="mv-hero">
+    <div class="mv-particles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+    <div class="mv-hero-inner">
+      <div class="mv-icon">👁</div>
+      <h1>Xem Nhiều Nhất</h1>
+      <p>Bảng xếp hạng bài viết được độc giả đọc nhiều nhất mọi thời gian</p>
+      <div class="mv-stats">
+        <div class="mv-stat">
+          <strong>{{ posts|length }}</strong>
+          <span>Bài viết</span>
+        </div>
+        <div class="mv-stat-sep"></div>
+        <div class="mv-stat">
+          <strong>🏆</strong>
+          <span>Xếp hạng</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mv-container">
+    {% if posts %}
+
+    <!-- Podium – Top 3 -->
+    <div class="mv-podium-wrap">
+      <h2 class="mv-section-h">🏆 Bảng Vàng</h2>
+      <div class="mv-podium">
+        {% for post in posts|slice:":3" %}
+        {% if forloop.counter == 2 %}
+        <div class="mv-pod mv-pod-2">
+          <div class="mv-pod-crown">🥈</div>
+          <a href="{% url 'webtintuc:post_detail' post.slug %}" class="mv-pod-thumb">
+            {% if post.thumbnail %}<img src="{{ post.thumbnail.url }}" alt="{{ post.title }}">
+            {% else %}<div class="mv-pod-ph">📰</div>{% endif %}
+          </a>
+          <div class="mv-pod-body">
+            <div class="mv-pod-rank">#2</div>
+            <h3><a href="{% url 'webtintuc:post_detail' post.slug %}">{{ post.title|truncatechars:55 }}</a></h3>
+            <div class="mv-pod-views">👁 {{ post.views_count }} lượt xem</div>
+          </div>
+          <div class="mv-pod-bar mv-bar-2"></div>
+        </div>
+        {% endif %}
+        {% if forloop.first %}
+        <div class="mv-pod mv-pod-1">
+          <div class="mv-pod-crown">🥇</div>
+          <div class="mv-pod-glow"></div>
+          <a href="{% url 'webtintuc:post_detail' post.slug %}" class="mv-pod-thumb mv-pod-thumb-1">
+            {% if post.thumbnail %}<img src="{{ post.thumbnail.url }}" alt="{{ post.title }}">
+            {% else %}<div class="mv-pod-ph">📰</div>{% endif %}
+          </a>
+          <div class="mv-pod-body">
+            <div class="mv-pod-rank mv-rank-1">#1</div>
+            <h3><a href="{% url 'webtintuc:post_detail' post.slug %}">{{ post.title|truncatechars:55 }}</a></h3>
+            <div class="mv-pod-views mv-views-1">👁 {{ post.views_count }} lượt xem</div>
+          </div>
+          <div class="mv-pod-bar mv-bar-1"></div>
+        </div>
+        {% endif %}
+        {% if forloop.counter == 3 %}
+        <div class="mv-pod mv-pod-3">
+          <div class="mv-pod-crown">🥉</div>
+          <a href="{% url 'webtintuc:post_detail' post.slug %}" class="mv-pod-thumb">
+            {% if post.thumbnail %}<img src="{{ post.thumbnail.url }}" alt="{{ post.title }}">
+            {% else %}<div class="mv-pod-ph">📰</div>{% endif %}
+          </a>
+          <div class="mv-pod-body">
+            <div class="mv-pod-rank">#3</div>
+            <h3><a href="{% url 'webtintuc:post_detail' post.slug %}">{{ post.title|truncatechars:55 }}</a></h3>
+            <div class="mv-pod-views">👁 {{ post.views_count }} lượt xem</div>
+          </div>
+          <div class="mv-pod-bar mv-bar-3"></div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Bảng xếp hạng đầy đủ -->
+    <div class="mv-ranking-wrap">
+      <h2 class="mv-section-h">📊 Bảng Xếp Hạng Đầy Đủ</h2>
+      <div class="mv-ranking">
+        {% for post in posts %}
+        <article class="mv-row {% if forloop.counter <= 3 %}mv-row-top{% endif %}">
+          <!-- Rank -->
+          <div class="mv-row-rank">
+            {% if forloop.counter == 1 %}
+              <span class="mv-medal mv-gold">🥇</span>
+            {% elif forloop.counter == 2 %}
+              <span class="mv-medal mv-silver">🥈</span>
+            {% elif forloop.counter == 3 %}
+              <span class="mv-medal mv-bronze">🥉</span>
+            {% else %}
+              <span class="mv-num">{{ forloop.counter }}</span>
+            {% endif %}
+          </div>
+
+          <!-- Thumbnail -->
+          <a href="{% url 'webtintuc:post_detail' post.slug %}" class="mv-row-thumb">
+            {% if post.thumbnail %}
+              <img src="{{ post.thumbnail.url }}" alt="{{ post.title }}">
+            {% else %}
+              <div class="mv-row-ph">📰</div>
+            {% endif %}
+          </a>
+
+          <!-- Info -->
+          <div class="mv-row-info">
+            <div class="mv-row-meta">
+              <span class="mv-cat">{{ post.category.name }}</span>
+              <span class="mv-sep">·</span>
+              <span class="mv-row-date">{{ post.published_at|date:"d/m/Y" }}</span>
+            </div>
+            <h3 class="mv-row-title">
+              <a href="{% url 'webtintuc:post_detail' post.slug %}">{{ post.title }}</a>
+            </h3>
+            <p class="mv-row-summary">{{ post.summary|truncatewords:18 }}</p>
+          </div>
+
+          <!-- Views bar -->
+          <div class="mv-row-right">
+            <div class="mv-views-badge">
+              <span class="mv-views-num">{{ post.views_count }}</span>
+              <span class="mv-views-label">lượt xem</span>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% else %}
+    <div class="mv-empty">
+      <div>👁</div>
+      <p>Chưa có bài viết nào.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<style>
+/* ===== BASE ===== */
+.mv-page { background: linear-gradient(180deg, #0a0a1a 0%, #111128 100%); min-height: 100vh; }
+
+/* ===== HERO ===== */
+.mv-hero {
+  background: linear-gradient(135deg, #0d0d1f 0%, #1a1040 50%, #0d2060 100%);
+  padding: 60px 20px 70px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+/* Floating particles */
+.mv-particles { position: absolute; inset: 0; pointer-events: none; }
+.mv-particles span {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: rgba(102,126,234,.5);
+  border-radius: 50%;
+  animation: float-up 6s infinite;
+}
+.mv-particles span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.mv-particles span:nth-child(2) { left: 25%; animation-delay: 1s; width: 4px; height: 4px; }
+.mv-particles span:nth-child(3) { left: 40%; animation-delay: 2s; background: rgba(160,120,255,.5); }
+.mv-particles span:nth-child(4) { left: 60%; animation-delay: .5s; }
+.mv-particles span:nth-child(5) { left: 75%; animation-delay: 1.5s; width: 8px; height: 8px; background: rgba(80,160,255,.4); }
+.mv-particles span:nth-child(6) { left: 88%; animation-delay: 3s; width: 4px; height: 4px; }
+.mv-particles span:nth-child(7) { left: 50%; animation-delay: 2.5s; background: rgba(255,180,80,.4); }
+.mv-particles span:nth-child(8) { left: 32%; animation-delay: .8s; width: 5px; height: 5px; }
+
+.mv-hero-inner { position: relative; z-index: 1; }
+.mv-icon { font-size: 52px; margin-bottom: 10px; animation: pulse-icon 2s ease-in-out infinite; }
+.mv-hero h1 {
+  color: #fff;
+  font-size: clamp(28px, 5vw, 50px);
+  font-weight: 900;
+  margin: 0 0 10px;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.mv-hero p { color: rgba(200,200,255,.7); font-size: 16px; margin: 0 0 28px; }
+
+.mv-stats { display: inline-flex; align-items: center; gap: 0; background: rgba(255,255,255,.06); border-radius: 14px; padding: 12px 28px; border: 1px solid rgba(255,255,255,.08); }
+.mv-stat { text-align: center; padding: 0 20px; }
+.mv-stat strong { display: block; font-size: 22px; font-weight: 800; color: #fff; }
+.mv-stat span { font-size: 12px; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: 1px; }
+.mv-stat-sep { width: 1px; height: 40px; background: rgba(255,255,255,.1); }
+
+/* ===== CONTAINER ===== */
+.mv-container { max-width: 1100px; margin: 0 auto; padding: 50px 20px 70px; }
+
+/* ===== SECTION HEADING ===== */
+.mv-section-h {
+  color: #d0d0ff;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 24px;
+  display: flex; align-items: center; gap: 8px;
+}
+.mv-section-h::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(to right, rgba(102,126,234,.4), transparent);
+}
+
+/* ===== PODIUM ===== */
+.mv-podium-wrap { margin-bottom: 56px; }
+.mv-podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+}
+.mv-pod {
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  position: relative;
+  border: 1px solid rgba(255,255,255,.08);
+  transition: transform .3s;
+}
+.mv-pod:hover { transform: translateY(-8px); }
+
+.mv-pod-1 { width: 340px; background: linear-gradient(160deg, #1e1840 0%, #2d2060 100%); border-color: rgba(255,215,0,.25); }
+.mv-pod-2 { width: 290px; background: #1a1a2e; margin-bottom: -20px; }
+.mv-pod-3 { width: 270px; background: #1a1a2e; margin-bottom: -40px; }
+
+.mv-pod-crown {
+  position: absolute; top: 10px; left: 12px;
+  font-size: 28px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6));
+}
+.mv-pod-glow {
+  position: absolute; top: -40px; left: 50%;
+  transform: translateX(-50%);
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(255,215,0,.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.mv-pod-thumb { display: block; aspect-ratio: 16/9; overflow: hidden; background: #0a0a18; }
+.mv-pod-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.mv-pod:hover .mv-pod-thumb img { transform: scale(1.07); }
+.mv-pod-thumb-1 { aspect-ratio: 4/3; }
+.mv-pod-ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 40px; }
+
+.mv-pod-body { padding: 14px; }
+.mv-pod-rank { font-size: 13px; font-weight: 700; color: #888; margin-bottom: 6px; }
+.mv-rank-1 { color: #ffd700; font-size: 14px; }
+.mv-pod-body h3 { font-size: 14px; font-weight: 700; margin: 0 0 8px; line-height: 1.4; }
+.mv-pod-body h3 a { color: #e0e0f0; text-decoration: none; }
+.mv-pod-body h3 a:hover { color: #a78bfa; }
+.mv-pod-views { font-size: 12px; color: #667eea; background: rgba(102,126,234,.12); display: inline-block; padding: 3px 10px; border-radius: 20px; }
+.mv-views-1 { color: #ffd700; background: rgba(255,215,0,.12); }
+
+.mv-pod-bar { height: 5px; }
+.mv-bar-1 { background: linear-gradient(to right, #ffd700, #ffb347); }
+.mv-bar-2 { background: linear-gradient(to right, #c0c0c0, #aaa); }
+.mv-bar-3 { background: linear-gradient(to right, #cd7f32, #b87333); }
+
+/* ===== RANKING TABLE ===== */
+.mv-ranking-wrap { }
+.mv-ranking { display: flex; flex-direction: column; gap: 10px; }
+
+.mv-row {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 14px;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.mv-row:hover {
+  background: rgba(102,126,234,.08);
+  border-color: rgba(102,126,234,.25);
+  transform: translateX(4px);
+}
+.mv-row-top { border-color: rgba(255,215,0,.1); }
+
+.mv-row-rank { min-width: 40px; text-align: center; }
+.mv-medal { font-size: 24px; }
+.mv-num { font-size: 18px; font-weight: 800; color: #555; }
+
+.mv-row-thumb {
+  width: 80px; height: 56px; border-radius: 8px;
+  overflow: hidden; flex-shrink: 0; background: #0a0a18; display: block;
+}
+.mv-row-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.mv-row:hover .mv-row-thumb img { transform: scale(1.08); }
+.mv-row-ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 24px; }
+
+.mv-row-info { flex: 1; min-width: 0; }
+.mv-row-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 6px; }
+.mv-cat { color: #667eea; font-weight: 600; }
+.mv-sep { color: #333; }
+.mv-row-date { color: #555; }
+.mv-row-title { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+.mv-row-title a { color: #d0d0e8; text-decoration: none; }
+.mv-row-title a:hover { color: #a78bfa; }
+.mv-row-summary { color: #666; font-size: 12px; line-height: 1.5; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.mv-row-right { flex-shrink: 0; text-align: center; min-width: 80px; }
+.mv-views-badge { display: flex; flex-direction: column; align-items: center; }
+.mv-views-num { font-size: 20px; font-weight: 800; color: #a78bfa; line-height: 1; }
+.mv-views-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+/* ===== EMPTY ===== */
+.mv-empty { text-align: center; padding: 80px 20px; font-size: 48px; }
+.mv-empty p { font-size: 16px; color: #666; margin-top: 12px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes float-up {
+  0% { transform: translateY(100vh); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: .5; }
+  100% { transform: translateY(-20px); opacity: 0; }
+}
+@keyframes pulse-icon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (max-width: 768px) {
+  .mv-podium { flex-direction: column; align-items: center; }
+  .mv-pod-1, .mv-pod-2, .mv-pod-3 { width: 100%; max-width: 360px; margin-bottom: 0 !important; }
+  .mv-row-summary { display: none; }
+  .mv-hero { padding: 40px 16px 55px; }
+}
+</style>
+{% endblock %}

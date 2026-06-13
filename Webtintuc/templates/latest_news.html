@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Mới Nhất – DIGIPULSE{% endblock %}
+
+{% block content %}
+<div class="ln-page">
+
+  <!-- Hero Banner -->
+  <div class="ln-hero">
+    <div class="ln-hero-inner">
+      <div class="ln-hero-icon">📰</div>
+      <h1>Tin Mới Nhất</h1>
+      <p>Cập nhật những tin tức mới nhất, nóng hổi nhất</p>
+    </div>
+  </div>
+
+  <!-- Post Grid -->
+  <div class="ln-container">
+    {% if posts %}
+    <div class="ln-grid">
+      {% for post in posts %}
+      <article class="ln-card">
+        <a href="{% url 'webtintuc:post_detail' post.slug %}" class="ln-card-thumb">
+          {% if post.thumbnail %}
+            <img src="{{ post.thumbnail.url }}" alt="{{ post.title }}">
+          {% else %}
+            <div class="ln-card-thumb-placeholder">📰</div>
+          {% endif %}
+          <span class="ln-badge-new">MỚI</span>
+        </a>
+        <div class="ln-card-body">
+          <div class="ln-card-meta">
+            <span class="ln-cat">{{ post.category.name }}</span>
+            <span class="ln-dot">·</span>
+            <span class="ln-date">{{ post.published_at|date:"d/m/Y H:i" }}</span>
+          </div>
+          <h2 class="ln-card-title">
+            <a href="{% url 'webtintuc:post_detail' post.slug %}">{{ post.title }}</a>
+          </h2>
+          <p class="ln-card-summary">{{ post.summary|truncatewords:25 }}</p>
+          <div class="ln-card-footer">
+            <span class="ln-author">✍️ {{ post.author.get_full_name|default:post.author.username }}</span>
+            <span class="ln-views">👁 {{ post.views_count }}</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="ln-empty">
+      <div class="ln-empty-icon">📭</div>
+      <p>Chưa có bài viết nào.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<style>
+/* ===== PAGE LAYOUT ===== */
+.ln-page { background: #f7f8fc; min-height: 100vh; }
+
+/* ===== HERO ===== */
+.ln-hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 60px 20px 50px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.ln-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, rgba(102,126,234,.25) 0%, transparent 70%);
+}
+.ln-hero-inner { position: relative; z-index: 1; }
+.ln-hero-icon { font-size: 48px; margin-bottom: 12px; animation: bounce-in .6s ease; }
+.ln-hero h1 {
+  color: #fff;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 800;
+  margin: 0 0 10px;
+  letter-spacing: -1px;
+}
+.ln-hero p { color: rgba(255,255,255,.7); font-size: 16px; margin: 0; }
+
+/* ===== CONTAINER ===== */
+.ln-container { max-width: 1200px; margin: 0 auto; padding: 40px 20px 60px; }
+
+/* ===== GRID ===== */
+.ln-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+/* ===== CARD ===== */
+.ln-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  transition: transform .25s ease, box-shadow .25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.ln-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(102,126,234,.18);
+}
+
+/* Thumbnail */
+.ln-card-thumb {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #eef0f8;
+}
+.ln-card-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.ln-card:hover .ln-card-thumb img { transform: scale(1.06); }
+.ln-card-thumb-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%; font-size: 48px; color: #c0c8e8;
+}
+.ln-badge-new {
+  position: absolute; top: 12px; left: 12px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: #fff;
+  font-size: 10px; font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+/* Body */
+.ln-card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.ln-card-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-bottom: 10px; }
+.ln-cat {
+  background: #eef2ff; color: #4f46e5;
+  padding: 3px 10px; border-radius: 20px;
+  font-weight: 600; font-size: 11px;
+}
+.ln-dot { color: #ccc; }
+.ln-date { color: #999; }
+.ln-card-title { font-size: 16px; font-weight: 700; margin: 0 0 10px; line-height: 1.4; }
+.ln-card-title a { color: #1a1a2e; text-decoration: none; }
+.ln-card-title a:hover { color: #667eea; }
+.ln-card-summary { color: #666; font-size: 14px; line-height: 1.6; margin: 0 0 16px; flex: 1; }
+.ln-card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: #999;
+  border-top: 1px solid #f0f0f0; padding-top: 12px; margin-top: auto;
+}
+.ln-author { color: #667eea; font-weight: 500; }
+
+/* ===== EMPTY ===== */
+.ln-empty { text-align: center; padding: 80px 20px; color: #aaa; }
+.ln-empty-icon { font-size: 60px; margin-bottom: 16px; }
+.ln-empty p { font-size: 18px; }
+
+/* ===== ANIMATION ===== */
+@keyframes bounce-in {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .ln-grid { grid-template-columns: 1fr; }
+  .ln-hero { padding: 40px 16px 36px; }
+}
+</style>
+{% endblock %}
